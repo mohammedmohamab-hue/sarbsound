@@ -1,0 +1,6 @@
+{
+  "name": "Sada Studio",
+  "description": "Modern White Saudi tech voiceover studio with two-stage hook-to-explainer pacing, seamless English technical term articulation, and instant dialect script adaptation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

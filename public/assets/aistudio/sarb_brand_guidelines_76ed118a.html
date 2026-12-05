@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('data:text/css,');
+    body { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
+    .accent { color: #D4FF00; }
+    .bg-brand-black { background-color: #101010; }
+    .bg-brand-lime { background-color: #D4FF00; }
+    .tab-btn.active { background: #D4FF00; color: #101010; font-weight: 700; }
+    .tab-btn { transition: all 0.15s ease; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .swatch-copy { cursor: pointer; transition: transform 0.1s; }
+    .swatch-copy:active { transform: scale(0.95); }
+    .copied { animation: flash 0.4s ease; }
+    @keyframes flash { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+    .font-weight-row { border-bottom: 1px solid var(--card-border); }
+    .font-weight-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] p-0 m-0">
+
+  <!-- Header -->
+  <div class="bg-[#101010] px-8 py-8 flex items-center gap-6 border-b border-[#D4FF00]/20">
+    <img src="file:///C:/Users/AB3AWD/.gemini/antigravity/brain/60e845ce-519f-4e69-a946-28f9aea7364a/sarb_logo_on_dark.png"
+         alt="Sarb Academy Logo" class="h-12 object-contain" onerror="this.style.display='none'">
+    <div>
+      <div class="text-[#D4FF00] text-xs font-semibold tracking-[0.25em] uppercase mb-0.5">Brand Design System</div>
+      <h1 class="text-white text-2xl font-bold tracking-tight">Sarb Academy</h1>
+      <div class="text-[#ADA5A5] text-xs mt-0.5">Version 1.0 · November 2026</div>
+    </div>
+    <div class="ml-auto text-right hidden sm:block">
+      <div class="text-[#D4FF00] text-xs font-semibold tracking-widest uppercase">Bold & Edgy</div>
+      <div class="text-[#ADA5A5] text-xs">Content Creator / Media</div>
+    </div>
+  </div>
+
+  <!-- Nav Tabs -->
+  <div class="sticky top-0 z-10 bg-[var(--background)] border-b border-[var(--card-border)] px-4 flex gap-1 overflow-x-auto py-2">
+    <button class="tab-btn active text-xs px-3 py-1.5 rounded-md whitespace-nowrap" onclick="showTab('overview', this)">Overview</button>
+    <button class="tab-btn text-xs px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" onclick="showTab('colors', this)">🎨 Colors</button>
+    <button class="tab-btn text-xs px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" onclick="showTab('typography', this)">✏️ Typography</button>
+    <button class="tab-btn text-xs px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" onclick="showTab('logo', this)">🔖 Logo</button>
+    <button class="tab-btn text-xs px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" onclick="showTab('platforms', this)">📱 Platforms</button>
+    <button class="tab-btn text-xs px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" onclick="showTab('voice', this)">🎙️ Voice</button>
+    <button class="tab-btn text-xs px-3 py-1.5 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap" onclick="showTab('dos', this)">✅ Do's & Don'ts</button>
+  </div>
+
+  <div class="p-6 max-w-3xl mx-auto">
+
+    <!-- OVERVIEW -->
+    <div id="tab-overview" class="section active space-y-5">
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-1">Brand Name</div>
+          <div class="text-lg font-bold">Sarb Academy</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-1">Industry</div>
+          <div class="text-lg font-bold">🎬 Content Creator / Media</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-1">Brand Personality</div>
+          <div class="font-semibold">🖤 Bold & Edgy &nbsp;·&nbsp; ⚡ Dark & Dramatic</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-1">Focus</div>
+          <div class="font-semibold">🎥 Video Editing Content</div>
+        </div>
+      </div>
+
+      <div class="bg-[#101010] rounded-xl p-5 border border-[#D4FF00]/20">
+        <div class="text-[#D4FF00] text-xs font-semibold uppercase tracking-widest mb-2">Brand Mission</div>
+        <p class="text-white text-sm leading-relaxed">Sarb Academy is a bold, cinematic content creation brand built for creators who don't do average. Dark aesthetics, sharp visuals, and unapologetic energy — built to dominate the feed across Facebook, Instagram, Telegram, and LinkedIn.</p>
+      </div>
+
+      <div>
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-3 font-semibold">Quick Reference — Brand Colors</div>
+        <div class="flex gap-3 flex-wrap">
+          <div class="flex items-center gap-2 text-xs"><div class="w-6 h-6 rounded" style="background:#D4FF00"></div><span class="font-mono">#D4FF00</span> <span class="text-[var(--muted-foreground)]">Lime Accent</span></div>
+          <div class="flex items-center gap-2 text-xs"><div class="w-6 h-6 rounded border border-[var(--card-border)]" style="background:#101010"></div><span class="font-mono">#101010</span> <span class="text-[var(--muted-foreground)]">Brand Black</span></div>
+          <div class="flex items-center gap-2 text-xs"><div class="w-6 h-6 rounded border border-[var(--card-border)]" style="background:#000000"></div><span class="font-mono">#000000</span> <span class="text-[var(--muted-foreground)]">Pure Black</span></div>
+          <div class="flex items-center gap-2 text-xs"><div class="w-6 h-6 rounded border border-[var(--card-border)]" style="background:#ADA5A5"></div><span class="font-mono">#ADA5A5</span> <span class="text-[var(--muted-foreground)]">Warm Grey</span></div>
+          <div class="flex items-center gap-2 text-xs"><div class="w-6 h-6 rounded border border-[var(--card-border)]" style="background:#E6E6E6"></div><span class="font-mono">#E6E6E6</span> <span class="text-[var(--muted-foreground)]">Light Grey</span></div>
+          <div class="flex items-center gap-2 text-xs"><div class="w-6 h-6 rounded border border-[var(--card-border)]" style="background:#FFFFFF"></div><span class="font-mono">#FFFFFF</span> <span class="text-[var(--muted-foreground)]">White</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-3 font-semibold">Quick Reference — Type</div>
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">Primary · Latin</div>
+          <div class="text-base font-bold">IBM Plex Sans — Bold / SemiBold / Regular</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-2">Primary · Arabic</div>
+          <div class="text-base font-bold" dir="rtl">IBM Plex Sans Arabic — Bold / Medium / Regular</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLORS -->
+    <div id="tab-colors" class="section space-y-5">
+      <p class="text-xs text-[var(--muted-foreground)]">Click any swatch to copy its hex code.</p>
+
+      <div class="space-y-3">
+        <!-- Primary -->
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-1">Primary Accent</div>
+        <div class="swatch-copy rounded-xl overflow-hidden border border-[var(--card-border)]" onclick="copyColor('#D4FF00', this)">
+          <div class="h-20 w-full" style="background:#D4FF00"></div>
+          <div class="bg-[var(--card)] px-4 py-3 flex items-center justify-between">
+            <div>
+              <div class="font-bold text-sm">Electric Lime</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Primary accent · CTAs · highlights · icon fills</div>
+            </div>
+            <div class="text-right">
+              <div class="font-mono text-sm font-bold">#D4FF00</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">rgb(212, 255, 0)</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">CMYK 17/0/100/0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Darks -->
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-1 mt-4">Dark Palette</div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="swatch-copy rounded-xl overflow-hidden border border-[var(--card-border)] cursor-pointer" onclick="copyColor('#101010', this)">
+            <div class="h-14 w-full" style="background:#101010"></div>
+            <div class="bg-[var(--card)] px-3 py-2">
+              <div class="font-bold text-xs">Brand Black</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">#101010</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Backgrounds · video</div>
+            </div>
+          </div>
+          <div class="swatch-copy rounded-xl overflow-hidden border border-[var(--card-border)] cursor-pointer" onclick="copyColor('#000000', this)">
+            <div class="h-14 w-full" style="background:#000000"></div>
+            <div class="bg-[var(--card)] px-3 py-2">
+              <div class="font-bold text-xs">Pure Black</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">#000000</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Deep shadow · outline</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neutrals -->
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-1 mt-4">Neutral Palette</div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="swatch-copy rounded-xl overflow-hidden border border-[var(--card-border)] cursor-pointer" onclick="copyColor('#ADA5A5', this)">
+            <div class="h-10 w-full" style="background:#ADA5A5"></div>
+            <div class="bg-[var(--card)] px-2 py-2">
+              <div class="font-bold text-xs">Warm Grey</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">#ADA5A5</div>
+            </div>
+          </div>
+          <div class="swatch-copy rounded-xl overflow-hidden border border-[var(--card-border)] cursor-pointer" onclick="copyColor('#E6E6E6', this)">
+            <div class="h-10 w-full" style="background:#E6E6E6"></div>
+            <div class="bg-[var(--card)] px-2 py-2">
+              <div class="font-bold text-xs">Light Grey</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">#E6E6E6</div>
+            </div>
+          </div>
+          <div class="swatch-copy rounded-xl overflow-hidden border border-[var(--card-border)] cursor-pointer" onclick="copyColor('#FFFFFF', this)">
+            <div class="h-10 w-full border-b border-[var(--card-border)]" style="background:#FFFFFF"></div>
+            <div class="bg-[var(--card)] px-2 py-2">
+              <div class="font-bold text-xs">White</div>
+              <div class="font-mono text-xs text-[var(--muted-foreground)]">#FFFFFF</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage -->
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 mt-4">
+          <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-3">Color Usage Rules</div>
+          <div class="space-y-2 text-xs">
+            <div class="flex gap-3"><span class="text-[#D4FF00] font-bold w-16 shrink-0">Lime</span><span class="text-[var(--muted-foreground)]">CTAs, active states, underlines, icon accents, thumbnail highlights</span></div>
+            <div class="flex gap-3"><span class="font-bold w-16 shrink-0">#101010</span><span class="text-[var(--muted-foreground)]">Primary backgrounds, video overlays, card fills on dark layouts</span></div>
+            <div class="flex gap-3"><span class="text-[#ADA5A5] font-bold w-16 shrink-0">Grey</span><span class="text-[var(--muted-foreground)]">Subtext, dividers, secondary info — never for primary actions</span></div>
+            <div class="flex gap-3"><span class="font-bold w-16 shrink-0">White</span><span class="text-[var(--muted-foreground)]">Body text on dark, logo reversed version, light fills</span></div>
+          </div>
+        </div>
+
+        <!-- Dark bg preview -->
+        <div class="rounded-xl overflow-hidden border border-[var(--card-border)]">
+          <div class="text-xs text-[var(--muted-foreground)] px-4 pt-3 pb-1 font-semibold uppercase tracking-widest">Live Dark Preview</div>
+          <div class="p-5" style="background:#101010">
+            <div style="color:#D4FF00" class="text-xs font-bold tracking-widest uppercase mb-1">Sarb Academy · New Episode</div>
+            <div class="text-white text-lg font-bold leading-tight mb-2">How to Edit Like a Pro<br>in 10 Minutes</div>
+            <div class="text-sm" style="color:#ADA5A5">Master the cuts, color grades, and transitions that make your content impossible to ignore.</div>
+            <div class="mt-3 inline-block px-4 py-1.5 rounded text-sm font-bold" style="background:#D4FF00; color:#101010">Watch Now →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPOGRAPHY -->
+    <div id="tab-typography" class="section space-y-5">
+      <!-- IBM Plex Sans -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl overflow-hidden">
+        <div class="px-5 pt-4 pb-3 border-b border-[var(--card-border)]">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-0.5">Primary Typeface · Latin</div>
+          <div class="text-xl font-bold">IBM Plex Sans</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Open source · Full variable font included · Great for screens & print</div>
+        </div>
+        <div class="divide-y divide-[var(--card-border)]">
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:700; font-size:1.1rem;">Bold — 700</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Headlines, CTAs, titles</span>
+          </div>
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:600; font-size:1rem;">SemiBold — 600</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Subheadings, labels</span>
+          </div>
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:400; font-size:0.95rem;">Regular — 400</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Body text, captions</span>
+          </div>
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:300; font-size:0.9rem;">Light — 300</span>
+            <span class="text-xs text-[var(--muted-foreground)]">Fine print, metadata</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IBM Plex Sans Arabic -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl overflow-hidden">
+        <div class="px-5 pt-4 pb-3 border-b border-[var(--card-border)]">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-0.5">Primary Typeface · Arabic</div>
+          <div class="text-xl font-bold" dir="rtl">IBM Plex Sans Arabic</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Bilingual brand — Arabic & Latin share the same design DNA</div>
+        </div>
+        <div class="divide-y divide-[var(--card-border)]" dir="rtl">
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:700; font-size:1.1rem;">بولد — 700</span>
+            <span class="text-xs text-[var(--muted-foreground)]" dir="ltr">Headlines, CTAs</span>
+          </div>
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:500; font-size:1rem;">ميديوم — 500</span>
+            <span class="text-xs text-[var(--muted-foreground)]" dir="ltr">Subheadings</span>
+          </div>
+          <div class="font-weight-row px-5 py-3 flex items-baseline justify-between">
+            <span style="font-weight:400; font-size:0.95rem;">ريغيولار — 400</span>
+            <span class="text-xs text-[var(--muted-foreground)]" dir="ltr">Body text</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type scale -->
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-4">Type Scale</div>
+        <div class="space-y-3">
+          <div><span class="text-xs text-[var(--muted-foreground)]">Display · 48px · Bold</span><div style="font-size:2rem; font-weight:700; line-height:1.1">Sarb Academy</div></div>
+          <div><span class="text-xs text-[var(--muted-foreground)]">H1 · 32px · Bold</span><div style="font-size:1.6rem; font-weight:700;">Video Editing Masterclass</div></div>
+          <div><span class="text-xs text-[var(--muted-foreground)]">H2 · 24px · SemiBold</span><div style="font-size:1.3rem; font-weight:600;">Chapter 1: The Cut</div></div>
+          <div><span class="text-xs text-[var(--muted-foreground)]">Body · 16px · Regular</span><div style="font-size:1rem; font-weight:400; color: var(--muted-foreground)">Learn the fundamentals of professional editing through real-world projects.</div></div>
+          <div><span class="text-xs text-[var(--muted-foreground)]">Caption · 12px · Regular</span><div style="font-size:0.75rem; color: var(--muted-foreground)">Published Nov 2026 · 12 min read</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div id="tab-logo" class="section space-y-4">
+      <div class="bg-[#101010] rounded-xl p-6 flex flex-col items-center border border-[#D4FF00]/20">
+        <div class="text-[#D4FF00] text-xs uppercase tracking-widest mb-3 font-semibold">Primary Logo — On Dark</div>
+        <img src="file:///C:/Users/AB3AWD/.gemini/antigravity/brain/60e845ce-519f-4e69-a946-28f9aea7364a/sarb_logo_on_dark.png"
+             alt="Sarb Academy Logo on Dark" class="max-h-24 object-contain"
+             onerror="this.parentElement.innerHTML += '<p style=\'color:#ADA5A5; font-size:12px;\'>Logo preview — file: sarb_logo_on_dark.png</p>'; this.remove()">
+      </div>
+
+      <div class="bg-[var(--card)] rounded-xl p-6 flex flex-col items-center border border-[var(--card-border)]">
+        <div class="text-xs text-[var(--muted-foreground)] uppercase tracking-widest mb-3 font-semibold">App Icon · 512px</div>
+        <img src="file:///C:/Users/AB3AWD/.gemini/antigravity/brain/60e845ce-519f-4e69-a946-28f9aea7364a/sarb_app_icon_512.png"
+             alt="Sarb Academy App Icon" class="max-h-20 object-contain rounded-xl"
+             onerror="this.parentElement.innerHTML += '<p style=\'color:#ADA5A5; font-size:12px;\'>Icon preview — file: sarb_app_icon_512.png</p>'; this.remove()">
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-3">Logo Files</div>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between items-center py-2 border-b border-[var(--card-border)]">
+            <span class="font-mono">sarb_logo_original.svg</span><span class="text-[var(--muted-foreground)]">Master file — always use for export</span>
+          </div>
+          <div class="flex justify-between items-center py-2 border-b border-[var(--card-border)]">
+            <span class="font-mono">sarb_logo_on_dark.png</span><span class="text-[var(--muted-foreground)]">Social profiles, dark backgrounds</span>
+          </div>
+          <div class="flex justify-between items-center py-2">
+            <span class="font-mono">sarb_app_icon_512.png</span><span class="text-[var(--muted-foreground)]">App icons, profile avatars</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-3">Clear Space Rule</div>
+        <p class="text-xs text-[var(--muted-foreground)]">Always maintain a minimum clear space around the logo equal to the height of the "S" in Sarb. Never place other elements, text, or images inside this zone.</p>
+        <div class="mt-3 flex gap-2 flex-wrap text-xs">
+          <span class="bg-green-900/30 text-green-400 border border-green-800 px-2 py-1 rounded">✓ On solid dark background</span>
+          <span class="bg-green-900/30 text-green-400 border border-green-800 px-2 py-1 rounded">✓ On solid white background</span>
+          <span class="bg-red-900/30 text-red-400 border border-red-800 px-2 py-1 rounded">✗ On busy photos without overlay</span>
+          <span class="bg-red-900/30 text-red-400 border border-red-800 px-2 py-1 rounded">✗ Stretched or distorted</span>
+          <span class="bg-red-900/30 text-red-400 border border-red-800 px-2 py-1 rounded">✗ Recoloured outside brand palette</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLATFORMS -->
+    <div id="tab-platforms" class="section space-y-4">
+      <div class="text-xs text-[var(--muted-foreground)]">Phase 1 platforms (active now) + Phase 2 (YouTube in ~6 months).</div>
+
+      <div class="grid grid-cols-1 gap-3">
+        <!-- Facebook -->
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg">📘</span>
+            <span class="font-bold">Facebook</span>
+            <span class="text-xs bg-green-900/30 text-green-400 border border-green-800 px-2 py-0.5 rounded ml-auto">Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <div>Cover Photo: <span class="text-[var(--foreground)] font-mono">820 × 312 px</span></div>
+            <div>Profile: <span class="text-[var(--foreground)] font-mono">170 × 170 px</span></div>
+            <div>Post Image: <span class="text-[var(--foreground)] font-mono">1200 × 630 px</span></div>
+            <div>Reel: <span class="text-[var(--foreground)] font-mono">1080 × 1920 px</span></div>
+            <div>Story: <span class="text-[var(--foreground)] font-mono">1080 × 1920 px</span></div>
+            <div>Video thumbnail: <span class="text-[var(--foreground)] font-mono">1280 × 720 px</span></div>
+          </div>
+        </div>
+        <!-- Instagram -->
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg">📸</span>
+            <span class="font-bold">Instagram</span>
+            <span class="text-xs bg-green-900/30 text-green-400 border border-green-800 px-2 py-0.5 rounded ml-auto">Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <div>Profile: <span class="text-[var(--foreground)] font-mono">320 × 320 px</span></div>
+            <div>Square Post: <span class="text-[var(--foreground)] font-mono">1080 × 1080 px</span></div>
+            <div>Portrait Post: <span class="text-[var(--foreground)] font-mono">1080 × 1350 px</span></div>
+            <div>Story / Reel: <span class="text-[var(--foreground)] font-mono">1080 × 1920 px</span></div>
+          </div>
+        </div>
+        <!-- Telegram -->
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg">✈️</span>
+            <span class="font-bold">Telegram</span>
+            <span class="text-xs bg-green-900/30 text-green-400 border border-green-800 px-2 py-0.5 rounded ml-auto">Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <div>Channel Photo: <span class="text-[var(--foreground)] font-mono">640 × 640 px</span></div>
+            <div>Post Image: <span class="text-[var(--foreground)] font-mono">1280 × 720 px</span></div>
+            <div>Video: <span class="text-[var(--foreground)] font-mono">1280 × 720 px</span></div>
+            <div>Sticker: <span class="text-[var(--foreground)] font-mono">512 × 512 px</span></div>
+          </div>
+        </div>
+        <!-- LinkedIn -->
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg">💼</span>
+            <span class="font-bold">LinkedIn</span>
+            <span class="text-xs bg-green-900/30 text-green-400 border border-green-800 px-2 py-0.5 rounded ml-auto">Active</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <div>Profile: <span class="text-[var(--foreground)] font-mono">400 × 400 px</span></div>
+            <div>Banner: <span class="text-[var(--foreground)] font-mono">1584 × 396 px</span></div>
+            <div>Post Image: <span class="text-[var(--foreground)] font-mono">1200 × 627 px</span></div>
+            <div>Video: <span class="text-[var(--foreground)] font-mono">1920 × 1080 px</span></div>
+          </div>
+        </div>
+        <!-- YouTube (Phase 2) -->
+        <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-4 opacity-70">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg">▶️</span>
+            <span class="font-bold">YouTube</span>
+            <span class="text-xs bg-yellow-900/30 text-yellow-400 border border-yellow-800 px-2 py-0.5 rounded ml-auto">Phase 2 · ~6 months</span>
+          </div>
+          <div class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <div>Channel Art: <span class="text-[var(--foreground)] font-mono">2560 × 1440 px</span></div>
+            <div>Profile: <span class="text-[var(--foreground)] font-mono">800 × 800 px</span></div>
+            <div>Thumbnail: <span class="text-[var(--foreground)] font-mono">1280 × 720 px</span></div>
+            <div>End Screen: <span class="text-[var(--foreground)] font-mono">1280 × 720 px</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOICE -->
+    <div id="tab-voice" class="section space-y-4">
+      <div class="bg-[#101010] border border-[#D4FF00]/20 rounded-xl p-5">
+        <div class="text-[#D4FF00] text-xs uppercase tracking-widest font-semibold mb-3">Brand Voice Principles</div>
+        <div class="space-y-3">
+          <div class="border-l-2 border-[#D4FF00] pl-4">
+            <div class="text-white font-semibold text-sm">Confident, not arrogant</div>
+            <div class="text-[#ADA5A5] text-xs mt-0.5">Speak with authority. You know your craft. No hedging, no apologizing.</div>
+          </div>
+          <div class="border-l-2 border-[#D4FF00] pl-4">
+            <div class="text-white font-semibold text-sm">Direct & punchy</div>
+            <div class="text-[#ADA5A5] text-xs mt-0.5">Short sentences. Strong verbs. Cut the fluff — get to the point immediately.</div>
+          </div>
+          <div class="border-l-2 border-[#D4FF00] pl-4">
+            <div class="text-white font-semibold text-sm">Teacher, not a preacher</div>
+            <div class="text-[#ADA5A5] text-xs mt-0.5">Practical value every time. Teach real skills, share real results.</div>
+          </div>
+          <div class="border-l-2 border-[#D4FF00] pl-4">
+            <div class="text-white font-semibold text-sm">Bilingual identity</div>
+            <div class="text-[#ADA5A5] text-xs mt-0.5">Arabic-first community, globally ambitious. Code-switch naturally when the audience calls for it.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--card-border)] rounded-xl p-5">
+        <div class="text-xs font-semibold uppercase tracking-widest text-[var(--muted-foreground)] mb-3">Tone by Platform</div>
+        <div class="space-y-2 text-xs">
+          <div class="flex gap-3 py-1.5 border-b border-[var(--card-border)]"><span class="w-20 shrink-0 font-semibold">Instagram</span><span class="text-[var(--muted-foreground)]">Bold hooks, visual-first, short captions, strong CTAs</span></div>
+          <div class="flex gap-3 py-1.5 border-b border-[var(--card-border)]"><span class="w-20 shrink-0 font-semibold">Facebook</span><span class="text-[var(--muted-foreground)]">Slightly longer posts, community feel, ask questions</span></div>
+          <div class="flex gap-3 py-1.5 border-b border-[var(--card-border)]"><span class="w-20 shrink-0 font-semibold">Telegram</span><span class="text-[var(--muted-foreground)]">Raw, behind-the-scenes, exclusive tips, conversational</span></div>
+          <div class="flex gap-3 py-1.5 border-b border-[var(--card-border)]"><span class="w-20 shrink-0 font-semibold">LinkedIn</span><span class="text-[var(--muted-foreground)]">Professional framing, case studies, career value, clean layout</span></div>
+          <div class="flex gap-3 py-1.5"><span class="w-20 shrink-0 font-semibold">YouTube</span><span class="text-[var(--muted-foreground)]">Long-form authority, structured tutorials, subscribe-worthy</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DO'S & DON'TS -->
+    <div id="tab-dos" class="section space-y-4">
+      <div class="grid grid-cols-1 gap-4">
+        <div class="bg-green-950/30 border border-green-800/50 rounded-xl p-5">
+          <div class="text-green-400 font-bold text-sm mb-3">✅ Always Do</div>
+          <ul class="space-y-2 text-xs text-[var(--foreground)]">
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Use #D4FF00 (Lime) as the single primary accent — never dilute it</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Use IBM Plex Sans or IBM Plex Sans Arabic for all brand text</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Always export logo from the master SVG file</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Keep backgrounds dark (#101010 or #000000) on video content</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Use Bold or SemiBold for headlines — never Regular or Light for titles</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Maintain clear space around the logo at all times</li>
+            <li class="flex gap-2"><span class="text-green-400">✓</span>Use correct platform specs when exporting assets</li>
+          </ul>
+        </div>
+        <div class="bg-red-950/30 border border-red-800/50 rounded-xl p-5">
+          <div class="text-red-400 font-bold text-sm mb-3">🚫 Never Do</div>
+          <ul class="space-y-2 text-xs text-[var(--foreground)]">
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Add gradients or drop shadows to the logo</li>
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Use the lime accent as a background for large areas — accent only</li>
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Use fonts outside the IBM Plex Sans family</li>
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Place the logo on a busy photo without a dark overlay</li>
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Stretch, rotate, or skew the logo</li>
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Use low-resolution logo exports (always use SVG or 2x PNG)</li>
+            <li class="flex gap-2"><span class="text-red-400">✗</span>Mix the brand palette with unsanctioned colours</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="border-t border-[var(--card-border)] px-6 py-4 text-xs text-[var(--muted-foreground)] flex justify-between items-center mt-4">
+    <span>Sarb Academy Brand System v1.0</span>
+    <span>November 2026</span>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-[var(--muted-foreground)]');
+        b.classList.remove('text-[101010]');
+      });
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+      btn.classList.remove('text-[var(--muted-foreground)]');
+    }
+
+    function copyColor(hex, el) {
+      navigator.clipboard.writeText(hex).then(() => {
+        el.classList.add('copied');
+        setTimeout(() => el.classList.remove('copied'), 500);
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
